@@ -1,0 +1,16 @@
+<input type="file" id="image-selector" accept="image/*" capture="environment" style="display:none;" onchange="handleFileUpload(event)">
+<button class="btn-main btn-scan" onclick="document.getElementById('image-selector').click()">
+    📷 사진 촬영 또는 선택
+</button>
+
+async function handleFileUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = async function(e) {
+        // 이미지를 분석 함수로 전달
+        analyzeImage(e.target.result);
+    };
+    reader.readAsDataURL(file);
+}
